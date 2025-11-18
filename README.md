@@ -1,73 +1,66 @@
-# React + TypeScript + Vite
+# Lumen Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern web application built with React, TypeScript, and Vite.
 
-Currently, two official plugins are available:
+## Prerequisites
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Before you begin, make sure you have the following installed on your system:
 
-## React Compiler
+- **Docker**: Required for containerization and development environment
+- **Make**: Required for running build commands and automation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Installing Prerequisites
 
-## Expanding the ESLint configuration
+#### Docker
+- **Linux**: Follow the [official Docker installation guide](https://docs.docker.com/engine/install/)
+- **macOS**: Download [Docker Desktop for Mac](https://docs.docker.com/desktop/mac/install/)
+- **Windows**: Download [Docker Desktop for Windows](https://docs.docker.com/desktop/windows/install/)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+#### Make
+- **Linux (Ubuntu/Debian)**: `sudo apt-get install build-essential`
+- **Linux (CentOS/RHEL)**: `sudo yum groupinstall "Development Tools"`
+- **macOS**: Install Xcode Command Line Tools: `xcode-select --install`
+- **Windows**: Install via [Chocolatey](https://chocolatey.org/): `choco install make`
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Quick Start
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. **Clone the repository**:
+   ```bash
+   git clone <repository-url>
+   cd lumen
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. **Run the application**:
+   ```bash
+   make
+   ```
+
+That's it! The application will be available at: **http://localhost:5173/**
+
+## Available Commands
+
+- `make` - Build and start the development server
+- `make build` - Build the application for production
+- `make clean` - Clean up Docker containers and images
+
+## Tech Stack
+
+- **React** - Frontend library
+- **TypeScript** - Type-safe JavaScript
+- **Vite** - Fast build tool and dev server
+- **Docker** - Containerization
+- **Nginx** - Web server for production
+
+## Development
+
+The application runs in a Docker container with hot-reload enabled for development. Any changes you make to the source code will be automatically reflected in the browser.
+
+## Project Structure
+
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+src/
+├── components/     # Reusable UI components
+├── lib/           # Utility functions and helpers
+├── assets/        # Static assets
+└── ...
 ```
