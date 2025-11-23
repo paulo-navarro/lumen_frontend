@@ -1,14 +1,11 @@
 import { cn } from '@/lib/utils'
+import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import {
   LayoutDashboard,
   Users,
   Settings,
-  BarChart3,
-  FileText,
-  ShoppingCart,
-  Bell,
   Search,
   X
 } from 'lucide-react'
@@ -22,43 +19,19 @@ const menuItems = [
   {
     title: 'Dashboard',
     icon: LayoutDashboard,
-    href: '#dashboard',
-    badge: null
-  },
-  {
-    title: 'Analytics',
-    icon: BarChart3,
-    href: '#analytics',
+    href: '/',
     badge: null
   },
   {
     title: 'Users',
     icon: Users,
-    href: '#users',
-    badge: '12'
-  },
-  {
-    title: 'Orders',
-    icon: ShoppingCart,
-    href: '#orders',
-    badge: '5'
-  },
-  {
-    title: 'Reports',
-    icon: FileText,
-    href: '#reports',
+    href: '/users',
     badge: null
-  },
-  {
-    title: 'Notifications',
-    icon: Bell,
-    href: '#notifications',
-    badge: '3'
   },
   {
     title: 'Settings',
     icon: Settings,
-    href: '#settings',
+    href: '/settings',
     badge: null
   }
 ]
@@ -113,9 +86,9 @@ export function Sidebar({ isOpen, onToggle }: SidebarProps) {
             {menuItems.map((item) => {
               const Icon = item.icon
               return (
-                <a
+                <Link
                   key={item.href}
-                  href={item.href}
+                  to={item.href}
                   className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
                 >
                   <div className="flex items-center space-x-3">
@@ -127,7 +100,7 @@ export function Sidebar({ isOpen, onToggle }: SidebarProps) {
                       {item.badge}
                     </Badge>
                   )}
-                </a>
+                </Link>
               )
             })}
           </nav>
